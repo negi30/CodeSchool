@@ -28,8 +28,8 @@ export default function Home({ user, updateUser }) {
 
   const youtubeVideos = [
     { id: "r7Q2WoQb2TA", title: "1 Language 1 framework | New age of learning development with AI", author: "chai aur code", views: "100K Views" },
-    { id: "uH0T6x_1g9Y", title: "Web Development Roadmap (Beginner to Advance)", author: "Love Babbar", views: "250K Views" },
-    { id: "V2a8k7C3Fxs", title: "Web Development Is Dead?", author: "Theo - t3.gg", views: "300K Views" },
+    { id: "GxmfcnU3feo", title: "The Complete Web Development Roadmap", author: "Programming with Mosh", views: "500K Views" },
+    { id: "ZCPq7e8TklY", title: "Master Claude AI Agents (HyperFrames, Cowork & MCP)", author: "The Cutting Edge School", views: "150K Views" },
     { id: "i_LwzRVP7bg", title: "Machine Learning for Everybody – Full Course", author: "freeCodeCamp.org", views: "5.8M Views" },
     { id: "V_xro1bcAuA", title: "PyTorch for Deep Learning & Machine Learning", author: "Daniel Bourke", views: "1.2M Views" },
     { id: "bX2QwpjsmuA", title: "What is Multi-head Attention in Transformers", author: "AI Research", views: "85K Views" },
