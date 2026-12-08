@@ -8,7 +8,7 @@
 ![Vercel](https://img.shields.io/badge/Vercel-Frontend-black?style=for-the-badge&logo=vercel)
 ![Render](https://img.shields.io/badge/Render-Backend-46E3B7?style=for-the-badge&logo=render)
 
-> **CodeSchool** is a high-performance, enterprise-grade e-learning & cohort platform built with a decoupled React SPA + Node.js Express architecture. Designed for ultra-fast response times, high concurrent traffic, strict financial tracking, and robust admin security controls.
+> **CodeSchool** is an e-learning & cohort platform built with a decoupled React SPA + Node.js Express architecture. Designed for ultra-fast response times, high concurrent traffic, strict financial tracking, and robust admin security controls.
 
 ---
 
