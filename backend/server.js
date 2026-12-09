@@ -177,8 +177,15 @@ const isAdmin = async (req, res, next) => {
 };
 
 // ============================================================
-// PUBLIC COURSE APIs
+// HEALTH CHECK & PUBLIC COURSE APIs
 // ============================================================
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  });
+});
 
 app.get('/api/courses', async (req, res) => {
   try {

@@ -1,16 +1,68 @@
 name: MERN CI/CD Pipeline
-on: [push]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 jobs:
-  build-and-deploy:
+  ci:
+    name: Build & Verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - run: cd backend && npm install
-      - run: cd frontend && npm install && npm run build
-      - name: CD Deploy Hooks
-        if: success()
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install & syntax-check backend
+        working-directory: backend
         run: |
-          if [ -n "${{ secrets.RENDER_BACKEND }}" ]; then curl -X POST "${{ secrets.RENDER_BACKEND }}"; fi
-          if [ -n "${{ secrets.RENDER_FRONTEND }}" ]; then curl -X POST "${{ secrets.RENDER_FRONTEND }}"; fi
+          npm ci
+          node --check server.js
+
+      - name: Install & build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  deploy:
+    name: Deploy to Render & Vercel
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Backend Deploy Hook
+        env:
+          RENDER_HOOK: ${{ secrets.RENDER_BACKEND_HOOK }}
+          RENDER_LEGACY_HOOK: ${{ secrets.RENDER_BACKEND }}
+        run: |
+          HOOK_URL="${RENDER_HOOK:-$RENDER_LEGACY_HOOK}"
+          if [ -z "$HOOK_URL" ]; then
+            echo "::error::RENDER_BACKEND_HOOK secret is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK_URL"
+          echo ""
+          echo "Render backend deploy triggered."
+
+      - name: Trigger Vercel Frontend Deploy Hook
+        env:
+          VERCEL_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_HOOK" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK secret is not set. Add it in GitHub Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          curl -fsS -X POST "$VERCEL_HOOK"
+          echo ""
+          echo "Vercel frontend deploy triggered."
